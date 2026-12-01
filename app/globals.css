@@ -1,5 +1,27 @@
 :root {
   color-scheme: light;
+  --page: #f4f4f1;
+  --surface: #fff;
+  --text: #222;
+  --muted: #555;
+  --line: #ddd;
+  --control: #888;
+  --accent: #1f5f4a;
+  --on-accent: #fff;
+  --error: #b00020;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #161817;
+  --surface: #212423;
+  --text: #ececea;
+  --muted: #b0b3b1;
+  --line: #3a3e3c;
+  --control: #7d827f;
+  --accent: #6fc3a3;
+  --on-accent: #10201a;
+  --error: #ff8a95;
 }
 
 * {
@@ -9,8 +31,8 @@
 body {
   margin: 0;
   padding: 24px 16px;
-  background: #f4f4f1;
-  color: #222;
+  background: var(--page);
+  color: var(--text);
   font: 16px/1.4 system-ui, sans-serif;
 }
 
@@ -18,13 +40,26 @@ main {
   max-width: 420px;
   margin: 0 auto;
   padding: 24px;
-  background: #fff;
-  border: 1px solid #ddd;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
 }
 
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.theme-button {
+  padding: 0 12px;
+  font-size: 14px;
+}
+
 h1 {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: 24px;
 }
 
@@ -38,9 +73,9 @@ label,
 input,
 button {
   min-height: 44px;
-  border: 1px solid #888;
+  border: 1px solid var(--control);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -60,24 +95,24 @@ button:disabled {
 }
 
 button[aria-pressed="true"] {
-  background: #1f5f4a;
-  border-color: #1f5f4a;
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid #1f5f4a;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 input[aria-invalid="true"] {
-  border-color: #b00020;
+  border-color: var(--error);
 }
 
 .error {
   min-height: 20px;
   margin: 4px 0 8px;
-  color: #b00020;
+  color: var(--error);
   font-size: 14px;
 }
 
@@ -111,7 +146,7 @@ input[aria-invalid="true"] {
 section {
   margin-top: 24px;
   padding-top: 12px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 
@@ -129,6 +164,6 @@ section {
 
 .note {
   margin: 4px 0 0;
-  color: #555;
+  color: var(--muted);
   font-size: 14px;
 }

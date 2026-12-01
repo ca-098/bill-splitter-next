@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ThemeButton from "./ThemeButton";
 
 const TIP_PRESETS = ["0", "15", "18", "20"];
 const MAX_PEOPLE = 100;
@@ -36,7 +37,10 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Bill Splitter</h1>
+      <header>
+        <h1>Bill Splitter</h1>
+        <ThemeButton />
+      </header>
 
       <label htmlFor="bill">Bill total ($)</label>
       <input
